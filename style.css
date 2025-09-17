@@ -1,0 +1,97 @@
+/* Using Tailwind's @apply directive to create custom utility classes */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        @apply bg-slate-900 text-slate-300;
+        font-family: 'Inter', sans-serif;
+    }
+}
+
+@layer components {
+    /* Main Navigation Links */
+    .nav-link {
+        @apply text-white font-medium relative transition-colors duration-300;
+        /* Underline effect */
+    }
+    .nav-link::after {
+        content: '';
+        @apply absolute bottom-[-4px] left-0 w-0 h-0.5 bg-blue-500 transition-all duration-300;
+    }
+    .nav-link:hover::after {
+        @apply w-full;
+    }
+     .nav-link:hover {
+        @apply text-blue-400;
+    }
+
+    /* Mobile Navigation Links */
+    .mobile-nav-link {
+        @apply block text-white text-center py-3 px-6 hover:bg-slate-700 transition-colors duration-200;
+    }
+    
+    /* Section Headings and Dividers */
+    .section-heading {
+        @apply text-3xl md:text-4xl font-bold text-center text-white mb-4;
+    }
+    .section-divider {
+        @apply w-24 h-1 bg-blue-500 mx-auto mb-12 rounded-full;
+    }
+    .subsection-heading {
+        @apply text-2xl font-bold text-center text-white mb-8;
+    }
+    
+    /* Project Card Styles */
+    .project-card {
+        @apply bg-slate-800 rounded-lg shadow-lg overflow-hidden border border-slate-700 transition-all duration-300 transform hover:scale-105 hover:shadow-blue-500/20;
+    }
+    .tech-tag {
+        @apply bg-slate-700 text-blue-400 text-sm font-semibold px-3 py-1 rounded-full;
+    }
+    .project-link {
+        @apply text-blue-400 font-semibold hover:text-blue-300 transition-colors duration-200 flex items-center;
+    }
+
+    /* Contact Icon Styles */
+    .contact-icon {
+        @apply text-slate-400 hover:text-blue-400 transition-transform transform hover:scale-110 duration-300;
+    }
+
+    /* Skill Card Styles */
+    .skill-card {
+        @apply bg-slate-800 p-6 rounded-lg shadow-md flex flex-col items-center justify-center border border-slate-700 transition-colors duration-300 hover:border-blue-500;
+    }
+    .skill-icon {
+        @apply text-blue-400 w-10 h-10 mb-3;
+    }
+    .skill-text {
+        @apply font-semibold text-white;
+    }
+}
+
+@layer utilities {
+    /* Accent Color Classes */
+    .accent-color {
+        @apply text-blue-500;
+    }
+    .accent-bg {
+        @apply bg-blue-600;
+    }
+    .accent-bg-hover {
+        @apply hover:bg-blue-700;
+    }
+    
+    /* Fade-in animation for sections */
+    .fade-in-section {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .fade-in-section.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
